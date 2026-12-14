@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dj4f52qa73ddd"]
+
+[ext_resource type="Script" uid="uid://ci6txqpgkvys1" path="res://brick.gd" id="1_rh7bk"]
+[ext_resource type="Texture2D" uid="uid://ck3jropgpgfns" path="res://icon.svg" id="2_rh7bk"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_tlwt5"]
+absorbent = true
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yg3d1"]
+size = Vector2(94, 20)
+
+[node name="AnimatableBody2D" type="AnimatableBody2D" unique_id=850326283]
+physics_material_override = SubResource("PhysicsMaterial_tlwt5")
+constant_linear_velocity = Vector2(100, 100)
+constant_angular_velocity = 1.7453293
+script = ExtResource("1_rh7bk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=461339882]
+shape = SubResource("RectangleShape2D_yg3d1")
+
+[node name="Timer" type="Timer" parent="." unique_id=2110544198]
+wait_time = 2.0
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1813430029]
+modulate = Color(0.5825067, 0.2034955, 0.16713545, 1)
+scale = Vector2(0.71428573, 0.13114753)
+texture = ExtResource("2_rh7bk")
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

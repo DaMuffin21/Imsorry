@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://ba1r5h8fyaptv"
+path="res://.godot/imported/Main theme.mp3-112ff7153b017e4054e0eddba92e8531.mp3str"
+
+[deps]
+
+source_file="res://Main theme.mp3"
+dest_files=["res://.godot/imported/Main theme.mp3-112ff7153b017e4054e0eddba92e8531.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

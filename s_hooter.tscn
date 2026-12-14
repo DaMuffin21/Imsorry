@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://cib0btq6xt74x"]
+
+[ext_resource type="Script" uid="uid://pj8gmw0bxokl" path="res://s_hooter.gd" id="1_i7thq"]
+[ext_resource type="Texture2D" uid="uid://ck3jropgpgfns" path="res://icon.svg" id="2_veb6r"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yg3d1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_86dy7"]
+radius = 3.0
+
+[node name="SHooter" type="CharacterBody2D" unique_id=882362579]
+script = ExtResource("1_i7thq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1766029149]
+shape = SubResource("CircleShape2D_yg3d1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2021295179]
+modulate = Color(1, 1, 0, 1)
+position = Vector2(0.08461539, -0.06521739)
+scale = Vector2(0.11679433, 0.109032825)
+texture = ExtResource("2_veb6r")
+
+[node name="Timer" type="Timer" parent="." unique_id=207350918]
+wait_time = 2.0
+
+[node name="bulletpivot" type="Node2D" parent="." unique_id=1766977064]
+
+[node name="bulletspawn" type="Node2D" parent="bulletpivot" unique_id=2127058506]
+position = Vector2(20, 0)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="bulletpivot/bulletspawn" unique_id=198971240]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bulletpivot/bulletspawn/StaticBody2D" unique_id=1130356864]
+shape = SubResource("CircleShape2D_86dy7")
+disabled = true
+
+[node name="Label" type="Label" parent="." unique_id=200047753]
+offset_left = -19.0
+offset_top = -32.0
+offset_right = 21.0
+offset_bottom = -9.0
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

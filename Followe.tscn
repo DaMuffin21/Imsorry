@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://csgxgucpivf5r"]
+
+[ext_resource type="Script" uid="uid://pl7y807y7hk2" path="res://enemy.gd" id="1_g51g3"]
+[ext_resource type="Texture2D" uid="uid://ck3jropgpgfns" path="res://icon.svg" id="2_pa8dn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yg3d1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yg3d1"]
+
+[node name="Folloer" type="CharacterBody2D" unique_id=2094337902]
+script = ExtResource("1_g51g3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=363101536]
+shape = SubResource("CircleShape2D_yg3d1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=992716141]
+modulate = Color(0.7529412, 0, 0, 1)
+scale = Vector2(0.1415827, 0.12708881)
+texture = ExtResource("2_pa8dn")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=814320745]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=288123058]
+shape = SubResource("RectangleShape2D_yg3d1")
+
+[node name="Label" type="Label" parent="." unique_id=1255977718]
+offset_left = -19.0
+offset_top = -32.0
+offset_right = 21.0
+offset_bottom = -9.0
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

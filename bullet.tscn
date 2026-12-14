@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://byodosnlewuxk"]
+
+[ext_resource type="Texture2D" uid="uid://sivkf7l786nf" path="res://Simple Shapes/Circle.png" id="1_v7oki"]
+[ext_resource type="Script" uid="uid://he723hrt5miv" path="res://bullet.gd" id="1_v8qja"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_86dy7"]
+size = Vector2(30, 23)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_57tex"]
+radius = 1.25
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=467059348]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_v8qja")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1094944756]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1401722308]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_86dy7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=569053130]
+scale = Vector2(0.038784552, 0.0193846)
+texture = ExtResource("1_v7oki")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=813475099]
+position = Vector2(0.25, 0)
+shape = SubResource("CircleShape2D_57tex")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

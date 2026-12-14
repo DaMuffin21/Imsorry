@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://dk3gdrraj3ejv"]
+
+[ext_resource type="Script" uid="uid://brqpdh3yum1o3" path="res://trap_1.gd" id="1_ephgm"]
+[ext_resource type="Texture2D" uid="uid://ck3jropgpgfns" path="res://icon.svg" id="1_rptcu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yg3d1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yg3d1"]
+radius = 233.05363
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1403323191]
+script = ExtResource("1_ephgm")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=459331664]
+shape = SubResource("RectangleShape2D_yg3d1")
+disabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=329327744]
+texture = ExtResource("1_rptcu")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=15348242]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1364020261]
+shape = SubResource("CircleShape2D_yg3d1")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

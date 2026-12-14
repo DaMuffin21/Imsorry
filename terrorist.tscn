@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://gihprrommyij"]
+
+[ext_resource type="Script" uid="uid://dhw2hvyf3xmba" path="res://terrorist.gd" id="1_h6f4c"]
+[ext_resource type="Texture2D" uid="uid://ck3jropgpgfns" path="res://icon.svg" id="2_07rtv"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yg3d1"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_86dy7"]
+radius = 24.186773
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=858934541]
+script = ExtResource("1_h6f4c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2101994605]
+scale = Vector2(0.10032287, 0.121274635)
+texture = ExtResource("2_07rtv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1933712764]
+shape = SubResource("CircleShape2D_yg3d1")
+disabled = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=2097377355]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=741268860]
+shape = SubResource("CircleShape2D_86dy7")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c3vv1rhr0w33b"]
+
+[ext_resource type="Script" uid="uid://drmpm021ei2l" path="res://trapper.gd" id="1_kpc0q"]
+[ext_resource type="Texture2D" uid="uid://ck3jropgpgfns" path="res://icon.svg" id="2_bvolt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yg3d1"]
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=751150577]
+script = ExtResource("1_kpc0q")
+
+[node name="TrapTime" type="Timer" parent="." unique_id=652969358]
+wait_time = 25.0
+autostart = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=624693412]
+position = Vector2(45, 0)
+shape = SubResource("RectangleShape2D_yg3d1")
+
+[node name="Pivotpoint" type="Node2D" parent="." unique_id=663635446]
+
+[node name="Sprite2D" type="Sprite2D" parent="Pivotpoint" unique_id=597409497]
+modulate = Color(0.3248113, 0.8954355, 7.70092e-07, 1)
+position = Vector2(45, 0)
+scale = Vector2(0.15400386, 0.14887486)
+texture = ExtResource("2_bvolt")
+
+[node name="MovementTimer" type="Timer" parent="." unique_id=2077673847]
+wait_time = 3.0
+autostart = true
+
+[node name="Label" type="Label" parent="." unique_id=1589841223]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[connection signal="timeout" from="TrapTime" to="." method="_on_trap_time_timeout"]
+[connection signal="timeout" from="MovementTimer" to="." method="_on_timer_timeout"]

@@ -1,0 +1,65 @@
+[gd_scene format=3 uid="uid://df18077dcilro"]
+
+[ext_resource type="PackedScene" uid="uid://dc3hkp1oq5as7" path="res://player.tscn" id="1_f3sb7"]
+[ext_resource type="Script" uid="uid://domdbxp6q2syu" path="res://world.gd" id="1_tlwt5"]
+[ext_resource type="Script" uid="uid://dcintodle6gjd" path="res://audio_stream_player.gd" id="7_ic0uy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yg3d1"]
+size = Vector2(1000, 20)
+
+[node name="Node2D" type="Node2D" unique_id=1238987454]
+script = ExtResource("1_tlwt5")
+
+[node name="CharacterBody2D" parent="." unique_id=89005075 instance=ExtResource("1_f3sb7")]
+position = Vector2(558, 395)
+
+[node name="Camera2D2" type="Camera2D" parent="CharacterBody2D" unique_id=1387760267]
+
+[node name="EnemyCount" type="Label" parent="CharacterBody2D/Camera2D2" unique_id=80212732]
+offset_left = -576.0
+offset_top = -324.0
+offset_right = -536.0
+offset_bottom = -301.0
+
+[node name="Timer" type="Timer" parent="." unique_id=1536159841]
+wait_time = 60.0
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1613478972]
+wait_time = 0.2
+autostart = true
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=614998112]
+position = Vector2(0, 648)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=985528184]
+scale = Vector2(5.3999996, 1)
+shape = SubResource("RectangleShape2D_yg3d1")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=1507333683]
+position = Vector2(-32, -5378)
+scale = Vector2(5.3999996, 1)
+shape = SubResource("RectangleShape2D_yg3d1")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1046775888]
+position = Vector2(-2718, -2670)
+rotation = 1.5707964
+scale = Vector2(5.3999996, 1)
+shape = SubResource("RectangleShape2D_yg3d1")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=200980451]
+position = Vector2(2690, -2669.9998)
+rotation = 1.5707964
+scale = Vector2(5.4, 5.4)
+shape = SubResource("RectangleShape2D_yg3d1")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1740819897]
+script = ExtResource("7_ic0uy")
+
+[node name="Label" type="Label" parent="." unique_id=440442009]
+offset_left = 300.0
+offset_top = 239.0
+offset_right = 340.0
+offset_bottom = 262.0
+text = "WASD to move,white box is atk hitbox, n im so sorry,Q to dash.lmb to atk"
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]

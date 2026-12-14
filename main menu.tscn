@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://h4wq0qyil3ro"]
+
+[ext_resource type="Script" uid="uid://evlm5otp8qpr" path="res://main_menu.gd" id="1_bajiw"]
+[ext_resource type="AudioStream" uid="uid://nl5s306wiauc" path="res://main meny=u.mp3" id="2_f0j1r"]
+
+[node name="Control" type="Control" unique_id=913109115]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bajiw")
+
+[node name="Label" type="Label" parent="." unique_id=1241783825]
+layout_mode = 0
+offset_left = 356.00003
+offset_top = 142.0
+offset_right = 508.00003
+offset_bottom = 165.0
+scale = Vector2(2.458269, 5.240994)
+text = "Can you survive 11?"
+
+[node name="Button" type="Button" parent="." unique_id=1563166168]
+layout_mode = 0
+offset_left = 484.0
+offset_top = 361.0
+offset_right = 492.0
+offset_bottom = 369.0
+text = "Play"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=950770053]
+stream = ExtResource("2_f0j1r")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

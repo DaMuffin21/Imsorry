@@ -1,0 +1,115 @@
+[gd_scene format=3 uid="uid://c4xh1nhxk5l8u"]
+
+[ext_resource type="Script" uid="uid://cud1t71qj1h2m" path="res://cra_nk.gd" id="1_4lpp7"]
+
+[node name="Control" type="Control" unique_id=773818949]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4lpp7")
+
+[node name="1" type="Button" parent="." unique_id=880750714]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_top = 324.0
+offset_right = 18.0
+offset_bottom = 355.0
+text = "1"
+
+[node name="2" type="Button" parent="." unique_id=740458826]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 105.0
+offset_top = 324.0
+offset_right = 123.0
+offset_bottom = 355.0
+text = "2"
+
+[node name="3" type="Button" parent="." unique_id=1186693495]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 210.0
+offset_top = 324.0
+offset_right = 218.0
+offset_bottom = 332.0
+text = "3"
+
+[node name="4" type="Button" parent="." unique_id=318582249]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 315.0
+offset_top = 324.0
+offset_right = 323.0
+offset_bottom = 332.0
+text = "4
+"
+
+[node name="5" type="Button" parent="." unique_id=1629082638]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 420.0
+offset_top = 324.0
+offset_right = 428.0
+offset_bottom = 332.0
+text = "5
+"
+
+[node name="6" type="Button" parent="." unique_id=1105967316]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 525.0
+offset_top = 324.0
+offset_right = 533.0
+offset_bottom = 332.0
+text = "6"
+
+[node name="7" type="Button" parent="." unique_id=1461307806]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 630.0
+offset_top = 324.0
+offset_right = 638.0
+offset_bottom = 332.0
+text = "7"
+
+[node name="8" type="Button" parent="." unique_id=1569960183]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 735.0
+offset_top = 324.0
+offset_right = 743.0
+offset_bottom = 332.0
+text = "8
+"
+
+[node name="9" type="Button" parent="." unique_id=1808588685]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 840.0
+offset_top = 324.0
+offset_right = 848.0
+offset_bottom = 332.0
+text = "9
+"
+
+[node name="10" type="Button" parent="." unique_id=1366529045]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 945.0
+offset_top = 324.0
+offset_right = 953.0
+offset_bottom = 332.0
+text = "10"
+
+[node name="11" type="Button" parent="." unique_id=597972366]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 1050.0
+offset_top = 324.0
+offset_right = 1058.0
+offset_bottom = 332.0
+text = "11"
+icon_alignment = 1
